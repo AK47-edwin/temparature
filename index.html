@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- saved from url=(0037)https://litter.catbox.moe/koybzb.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>温度仪表需求收集表</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5f5;color:#333;min-height:100vh;padding:12px}
+.header{text-align:center;padding:20px 0 14px;margin-bottom:12px;background:linear-gradient(135deg,#C41E3A,#8B0000);border-radius:12px;color:#fff}
+.header h1{font-size:19px;margin-bottom:4px}
+.header p{font-size:12px;opacity:.8}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.stitle{font-size:14px;font-weight:600;color:#C41E3A;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #fde8ec}
+.fr{margin-bottom:12px}
+.fl{font-size:13px;color:#555;margin-bottom:5px;font-weight:500}
+.fi{width:100%;padding:9px 11px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;outline:none;transition:border-color .2s;background:#fafafa}
+.fi:focus{border-color:#C41E3A;background:#fff}
+textarea.fi{min-height:60px;resize:none;line-height:1.5}
+.cg{display:flex;flex-wrap:wrap;gap:7px}
+.ci{display:flex;align-items:center;gap:5px;padding:5px 10px;border:1.5px solid #ddd;border-radius:18px;font-size:13px;cursor:pointer;transition:all .2s;user-select:none;background:#fafafa}
+.ci input{display:none}
+.ci.ck{background:#fde8ec;border-color:#C41E3A;color:#C41E3A;font-weight:600}
+.ci .d{width:15px;height:15px;border:2px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.ci.ck .d{background:#C41E3A;border-color:#C41E3A}
+.ci.ck .d::after{content:'';width:5px;height:5px;background:#fff;border-radius:50%}
+.rg{display:flex;flex-direction:column;gap:7px}
+.ri{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;cursor:pointer;transition:all .2s;background:#fafafa;flex-wrap:wrap}
+.ri input{display:none}
+.ri.ck{background:#fde8ec;border-color:#C41E3A;color:#C41E3A;font-weight:600}
+.ri .d{width:15px;height:15px;border:2px solid #ccc;border-radius:50%;flex-shrink:0;transition:all .2s}
+.ri.ck .d{border-color:#C41E3A}
+.ri.ck .d::after{content:'';display:block;width:7px;height:7px;background:#C41E3A;border-radius:50%;margin:2px}
+.pi{display:none;padding:5px 8px;border:1.5px solid #ddd;border-radius:6px;font-size:12px;outline:none;width:140px;margin-left:4px;background:#fafafa}
+.pi:focus{border-color:#C41E3A;background:#fff}
+.ri.ck .pi,.ci.ck .pi{display:inline-block;border-color:#C41E3A}
+.sr{display:flex;gap:6px;align-items:center;margin-top:5px}
+.sl{font-size:12px;color:#888;white-space:nowrap}
+.si{flex:1;padding:7px 9px;border:1.5px solid #ddd;border-radius:6px;font-size:13px;outline:none;background:#fafafa}
+.si:focus{border-color:#C41E3A;background:#fff}
+.cond{display:none}
+.cond.on{display:block}
+.sbtn{width:100%;padding:13px;background:linear-gradient(135deg,#C41E3A,#8B0000);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:6px;letter-spacing:2px}
+.sbtn:active{opacity:.85}
+.tips{background:#fff8e6;border:1px solid #ffe58f;border-radius:8px;padding:10px;margin-top:14px;font-size:11px;color:#7c6a2f;line-height:1.7}
+.tips strong{color:#d48806}
+.hd{display:none!important}
+.rcard{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.1);margin-bottom:10px}
+#simg{width:100%;display:block}
+.dbtn{display:block;width:100%;padding:13px;background:linear-gradient(135deg,#52c41a,#389e0d);color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;letter-spacing:1px}
+.smsg{text-align:center;padding:20px;font-size:15px;color:#52c41a;font-weight:600}
+</style>
+</head>
+<body>
+<div id="fa">
+<div class="header"><h1>温度仪表需求收集表</h1><p>请逐项填写，提交后自动生成汇总图片</p></div>
+<form id="fm">
+
+<!-- 基本信息 -->
+<div class="card">
+<div class="stitle">基本信息</div>
+<div class="fr"><div class="fl">公司名称</div><input class="fi" name="company" placeholder="请输入公司名称" autocomplete="off"></div>
+<div class="fr"><div class="fl">姓名</div><input class="fi" name="name" placeholder="请输入姓名" autocomplete="off"></div>
+<div class="fr"><div class="fl">联系方式</div><input class="fi" name="contact" placeholder="请输入手机号/电话" autocomplete="off"></div>
+<div class="fr"><div class="fl">项目/应用描述</div><textarea class="fi" name="project" placeholder="请简述测温目的，如：反应釜温度监控、管道蒸汽温度测量等"></textarea></div>
+</div>
+
+<!-- 一、测温对象与场景 -->
+<div class="card">
+<div class="stitle">一、测温对象与场景</div>
+<div class="fr"><div class="fl">被测介质名称</div><input class="fi" name="medium" placeholder="如：蒸汽、冷却水、导热油、熔融金属、空气等" autocomplete="off"></div>
+<div class="fr"><div class="fl">介质状态</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="mstate" value="气体" hidden=""><span class="d"></span>气体</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="mstate" value="液体" hidden=""><span class="d"></span>液体</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="mstate" value="固体（表面/内部）" hidden=""><span class="d"></span>固体（表面/内部）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="mstate" value="熔融态" hidden=""><span class="d"></span>熔融态</label>
+</div></div>
+<div class="fr"><div class="fl">是否需要同时测量湿度</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="humidity" value="是（温湿度一体）" hidden=""><span class="d"></span>是（需要温湿度一体）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="humidity" value="否（仅测温）" hidden=""><span class="d"></span>否（仅测温）</label>
+</div></div>
+<div class="fr"><div class="fl">测温方式偏好</div><div class="rg">
+<label class="ri" onclick="cr(this);tog(&#39;noncontact&#39;,false)"><input type="radio" name="tmethod" value="接触式" hidden=""><span class="d"></span>接触式测温（传感器直接接触介质）</label>
+<label class="ri" onclick="cr(this);tog(&#39;noncontact&#39;,true)"><input type="radio" name="tmethod" value="非接触式" hidden=""><span class="d"></span>非接触式测温（红外测温）</label>
+<label class="ri" onclick="cr(this);tog(&#39;noncontact&#39;,false)"><input type="radio" name="tmethod" value="不确定，请推荐" hidden=""><span class="d"></span>不确定，请帮我推荐</label>
+</div></div>
+
+<!-- 非接触式条件区 -->
+<div class="cond" id="c-noncontact">
+<div class="fr"><div class="fl">被测物是否在运动中</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="moving" value="是" hidden=""><span class="d"></span>是</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="moving" value="否" hidden=""><span class="d"></span>否</label>
+</div></div>
+<div class="fr"><div class="fl">被测物是否带电/危险</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="dangerous" value="是" hidden=""><span class="d"></span>是</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="dangerous" value="否" hidden=""><span class="d"></span>否</label>
+</div></div>
+<div class="fr"><div class="fl">红外测温距被测物约（米）</div><input class="fi" name="irdist" placeholder="请填写距离（米）" autocomplete="off"></div>
+</div>
+
+<div class="fr"><div class="fl">测量目的</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="mpurpose" value="连续测温" hidden=""><span class="d"></span>连续测温（实时监测，输出模拟/数字信号）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="mpurpose" value="温度开关/报警" hidden=""><span class="d"></span>温度开关/报警（到达设定温度触发开关信号）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="mpurpose" value="连续测温+开关报警" hidden=""><span class="d"></span>连续测温+开关报警（两者都需要）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="mpurpose" value="仅就地显示" hidden=""><span class="d"></span>仅就地显示（只现场看温度，不需要远传）</label>
+</div></div>
+</div>
+
+<!-- 二、温度范围与精度 -->
+<div class="card">
+<div class="stitle">二、温度范围与精度</div>
+<div class="fr"><div class="fl">正常使用温度范围</div>
+<div class="sr"><span class="sl">最低</span><input class="si" name="tmp_norm_min" placeholder="℃" autocomplete="off"><span class="sl">最高</span><input class="si" name="tmp_norm_max" placeholder="℃" autocomplete="off"></div>
+</div>
+<div class="fr"><div class="fl">极端工况温度（如有）</div>
+<div class="sr"><span class="sl">最低</span><input class="si" name="tmp_ext_min" placeholder="℃" autocomplete="off"><span class="sl">最高</span><input class="si" name="tmp_ext_max" placeholder="℃" autocomplete="off"></div>
+</div>
+<div class="fr"><div class="fl">精度要求</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="accuracy" value="高精度（±0.1~0.5℃）" hidden=""><span class="d"></span>高精度（±0.1~0.5℃，用于精密控制/计量）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="accuracy" value="一般精度（±0.5~1℃）" hidden=""><span class="d"></span>一般精度（±0.5~1℃，用于过程控制）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="accuracy" value="基础精度（±1~3℃）" hidden=""><span class="d"></span>基础精度（±1~3℃，用于普通温度监控/报警）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="accuracy" value="无特殊精度要求" hidden=""><span class="d"></span>无特殊精度要求</label>
+</div></div>
+<div class="fr"><div class="fl">响应速度要求</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="response" value="快速响应（≤1秒）" hidden=""><span class="d"></span>快速响应（≤1秒）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="response" value="一般响应（1~10秒）" hidden=""><span class="d"></span>一般响应（1~10秒）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="response" value="无特殊要求" hidden=""><span class="d"></span>无特殊要求</label>
+</div></div>
+</div>
+
+<!-- 三、安装条件 -->
+<div class="card">
+<div class="stitle">三、安装条件</div>
+<div class="fr"><div class="fl">安装方式（可多选）</div><div class="rg">
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="螺纹连接" hidden=""><span class="d"></span>螺纹连接<input class="pi" name="inst_thr_spec" placeholder="请填写螺纹规格" onclick="event.stopPropagation()" autocomplete="off"></label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="法兰安装" hidden=""><span class="d"></span>法兰安装<input class="pi" name="inst_fl_spec" placeholder="请填写法兰规格" onclick="event.stopPropagation()" autocomplete="off"></label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="卡箍/卫生型连接" hidden=""><span class="d"></span>卡箍/卫生型连接（食品/制药）</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="直接插入" hidden=""><span class="d"></span>直接插入（无固定螺纹/法兰）</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="贴片/表面安装" hidden=""><span class="d"></span>贴片/表面安装（测外壁温度）</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="壁挂/吸顶安装" hidden=""><span class="d"></span>壁挂/吸顶安装（测环境空气温度）</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="水管套管安装" hidden=""><span class="d"></span>水管套管安装（暖通/楼宇自控）</label>
+</div></div>
+<div class="fr"><div class="fl">插入深度（接触式传感器，约mm）</div><input class="fi" name="depth" placeholder="约____mm，如不确定可填待定"="" autocomplete="off"></div>
+<div class="fr"><div class="fl">管径/容器尺寸（如适用，约mm）</div><input class="fi" name="pipe_size" placeholder="约____mm" autocomplete="off"></div>
+<div class="fr"><div class="fl">室内/室外</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="location" value="室内" hidden=""><span class="d"></span>室内</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="location" value="室外（需防水防尘）" hidden=""><span class="d"></span>室外（需防水防尘）</label>
+</div></div>
+<div class="fr"><div class="fl">是否有振动/冲击</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="vibration" value="是" hidden=""><span class="d"></span>是</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="vibration" value="否" hidden=""><span class="d"></span>否</label>
+</div></div>
+</div>
+
+<!-- 四、信号输出与供电 -->
+<div class="card">
+<div class="stitle">四、信号输出与供电</div>
+<div class="fr"><div class="fl">需要的信号输出（可多选）</div><div class="cg">
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="output" value="4~20mA" hidden=""><span class="d"></span>4~20mA（接入PLC/控制系统）</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="output" value="RS485" hidden=""><span class="d"></span>RS485（Modbus协议）</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="output" value="继电器开关量" hidden=""><span class="d"></span>继电器开关量（报警/控制）</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="output" value="HART协议" hidden=""><span class="d"></span>HART协议</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="output" value="无需远传" hidden=""><span class="d"></span>无需远传（仅现场显示）</label>
+</div></div>
+<div class="fr"><div class="fl">供电条件</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="power" value="24V DC" hidden=""><span class="d"></span>24V DC（工业标准）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="power" value="220V AC" hidden=""><span class="d"></span>220V AC</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="power" value="电池供电" hidden=""><span class="d"></span>电池供电</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="power" value="太阳能供电" hidden=""><span class="d"></span>太阳能供电</label>
+</div></div>
+<div class="fr"><div class="fl">是否需要现场显示</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="display" value="是（带显示屏）" hidden=""><span class="d"></span>是（带显示屏）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="display" value="否（纯信号输出/远传）" hidden=""><span class="d"></span>否（纯信号输出/远传）</label>
+</div></div>
+</div>
+
+<!-- 五、防爆与认证要求 -->
+<div class="card">
+<div class="stitle">五、防爆与认证要求</div>
+<div class="fr"><div class="fl">安装区域是否有防爆要求</div><div class="rg">
+<label class="ri" onclick="cr(this);tog(&#39;explosion&#39;,this.querySelector(&#39;input&#39;).value===&#39;是&#39;)"><input type="radio" name="explosion_req" value="是" hidden=""><span class="d"></span>是</label>
+<label class="ri" onclick="cr(this);tog(&#39;explosion&#39;,false)"><input type="radio" name="explosion_req" value="否" hidden=""><span class="d"></span>否</label>
+</div></div>
+<div class="cond" id="c-explosion">
+<div class="fr"><div class="fl">防爆等级要求</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="explosion_lvl" value="本安型（Exia）" hidden=""><span class="d"></span>本安型（Exia）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="explosion_lvl" value="隔爆型（Exd）" hidden=""><span class="d"></span>隔爆型（Exd）</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="explosion_lvl" value="其他" hidden=""><span class="d"></span>其他<input class="pi" name="explosion_other" placeholder="请填写" onclick="event.stopPropagation()" autocomplete="off"></label>
+</div></div>
+</div>
+<div class="fr"><div class="fl">是否需要特殊认证</div><div class="rg">
+<label class="ri" onclick="cr(this);tog(&#39;spec_cert&#39;,false)"><input type="radio" name="spec_cert_req" value="不需要" hidden=""><span class="d"></span>不需要</label>
+<label class="ri" onclick="cr(this);tog(&#39;spec_cert&#39;,true)"><input type="radio" name="spec_cert_req" value="需要" hidden=""><span class="d"></span>需要<input class="pi" name="spec_cert_desc" placeholder="请描述认证要求" onclick="event.stopPropagation()" autocomplete="off"></label>
+</div></div>
+</div>
+
+<!-- 六、其他要求 -->
+<div class="card">
+<div class="stitle">六、其他要求</div>
+<div class="fr"><div class="fl">是否需要无线传输（无需布线）</div><div class="rg">
+<label class="ri" onclick="cr(this);tog(&#39;wireless&#39;,this.querySelector(&#39;input&#39;).value===&#39;是&#39;)"><input type="radio" name="wireless" value="是" hidden=""><span class="d"></span>是</label>
+<label class="ri" onclick="cr(this);tog(&#39;wireless&#39;,false)"><input type="radio" name="wireless" value="否" hidden=""><span class="d"></span>否</label>
+</div></div>
+<div class="cond" id="c-wireless">
+<div class="fr"><div class="fl">通信方式偏好</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="wireless_type" value="4G" hidden=""><span class="d"></span>4G</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="wireless_type" value="NB-IoT" hidden=""><span class="d"></span>NB-IoT</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="wireless_type" value="LoRa" hidden=""><span class="d"></span>LoRa</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="wireless_type" value="无偏好" hidden=""><span class="d"></span>无偏好</label>
+</div></div>
+</div>
+<div class="fr"><div class="fl">是否需要配备温度变送模块</div><div class="rg">
+<label class="ri" onclick="cr(this)"><input type="radio" name="transmitter" value="是" hidden=""><span class="d"></span>是</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="transmitter" value="否" hidden=""><span class="d"></span>否</label>
+<label class="ri" onclick="cr(this)"><input type="radio" name="transmitter" value="不确定" hidden=""><span class="d"></span>不确定</label>
+</div></div>
+<div class="fr"><div class="fl">探杆/保护管材质偏好</div><div class="cg">
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="material" value="304SS" hidden=""><span class="d"></span>304SS</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="material" value="316LSS" hidden=""><span class="d"></span>316LSS</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="material" value="四氟（PTFE）防腐" hidden=""><span class="d"></span>四氟（PTFE）防腐</label>
+<label class="ci" onclick="tc(this)"><input type="checkbox" name="material" value="无偏好，请推荐" hidden=""><span class="d"></span>无偏好，请推荐</label>
+</div></div>
+<div class="fr"><div class="fl">线缆长度要求（如为引线式，米）</div><input class="fi" name="cable_len" placeholder="请填写，如不需要可留空" autocomplete="off"></div>
+<div class="fr"><div class="fl">其他特殊要求描述</div><textarea class="fi" name="other_req" placeholder="如有其他特殊要求请在此描述"></textarea></div>
+</div>
+
+<button type="submit" class="sbtn">提交生成汇总图片</button>
+<div class="tips"><strong>💡 温馨提示：</strong><br>• 接触式传感器需考虑插入深度和安装方式<br>• 非接触式红外测温适用于运动物体或高温远距离场景<br>• 防爆区域请务必选对防爆等级<br>• 线缆最长可配置80米</div>
+</form>
+</div>
+
+<!-- 结果 -->
+<div id="ra" class="hd">
+<div class="smsg">✅ 提交成功！</div>
+<div class="rcard" id="rc"><img id="simg"></div>
+<a id="dl" class="dbtn" download="温度仪表需求汇总.png">📥 长按图片保存 / 点击下载</a>
+<button class="sbtn" style="background:#888;margin-top:8px" onclick="rf()">🔄 继续填写新单</button>
+</div>
+
+<script src="./temparature_files/html2canvas.min.js.下载"></script>
+<script>
+function tc(e){var i=e.querySelector('input');i.checked=!i.checked;e.classList.toggle('ck',i.checked)}
+function cr(e){e.parentElement.querySelectorAll('.ri').forEach(function(i){i.classList.remove('ck')});e.classList.add('ck');e.querySelector('input').checked=true}
+function tog(id,show){var el=document.getElementById('c-'+id);if(el)el.classList.toggle('on',show)}
+function gv(n){var e=document.querySelector('[name="'+n+'"]');return e?e.value.trim():''}
+function gcv(n){return Array.from(document.querySelectorAll('[name="'+n+'"]:checked')).map(function(i){return i.value})}
+function grv(n){var c=document.querySelector('[name="'+n+'"]:checked');return c?c.value:''}
+function ts(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function rf(){document.getElementById('fa').classList.remove('hd');document.getElementById('ra').classList.add('hd');window.scrollTo(0,0)}
+
+function rv(label,val){if(!val)return'';return'<div style="display:flex;padding:3px 0;font-size:11px;border-bottom:1px dashed #f0f0f0"><span style="color:#999;width:72px;flex-shrink:0">'+label+'</span><span style="color:#333;font-weight:500">'+val+'</span></div>'}
+function tags(arr,cls){if(!arr||!arr.length)return'<span style="color:#ccc">未选择</span>';return arr.map(function(t){return'<span style="display:inline-block;background:'+cls+';padding:1px 8px;border-radius:10px;font-size:11px;margin:1px">'+t+'</span>'}).join(' ')}
+
+document.getElementById('fm').addEventListener('submit',async function(e){
+e.preventDefault();
+var co=gv('company'),nm=gv('name'),ct=gv('contact'),pj=gv('project');
+var md=gv('medium'),ms=grv('mstate'),hm=grv('humidity'),tm=grv('tmethod');
+var mv=grv('moving'),dg=grv('dangerous'),ird=gv('irdist'),mp=grv('mpurpose');
+var tnmin=gv('tmp_norm_min'),tnmax=gv('tmp_norm_max'),temin=gv('tmp_ext_min'),temax=gv('tmp_ext_max');
+var ac=grv('accuracy'),rp=grv('response');
+var inst_arr=gcv('inst'),dp=gv('depth'),ps=gv('pipe_size'),loc=grv('location'),vb=grv('vibration');
+var out_arr=gcv('output'),pw=grv('power'),disp=grv('display');
+var exr=grv('explosion_req'),exl=grv('explosion_lvl'),exo=gv('explosion_other');
+var scr=grv('spec_cert_req'),scd=gv('spec_cert_desc');
+var wl=grv('wireless'),wlt=grv('wireless_type'),tr=grv('transmitter');
+var mat=gcv('material'),cl=gv('cable_len'),ot=gv('other_req');
+
+// Build installation details with inline specs
+var inst_details=[];
+if(inst_arr.length){
+  var thrSpec=gv('inst_thr_spec');
+  var flSpec=gv('inst_fl_spec');
+  inst_arr.forEach(function(v){
+    if(v==='螺纹连接'&&thrSpec)inst_details.push(v+'（'+thrSpec+'）');
+    else if(v==='法兰安装'&&flSpec)inst_details.push(v+'（'+flSpec+'）');
+    else inst_details.push(v);
+  });
+}
+
+var exl_show=exr==='是'?(exl==='其他'&&exo?(exl+'：'+exo):exl):'否';
+var scd_show=scr==='需要'&&scd?('需要：'+scd):scr;
+var wl_show=wl==='是'?(wlt?('是（'+wlt+'）'):'是'):'否';
+
+var tmp_norm=(tnmin||tnmax)?((tnmin||'?')+'℃ ~ '+(tnmax||'?')+'℃'):'';
+var tmp_ext=(temin||temax)?((temin||'?')+'℃ ~ '+(temax||'?')+'℃'):'';
+
+var c=document.createElement('div');
+c.style.cssText='position:fixed;left:-9999px;top:0;background:#fff;padding:20px;width:375px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+c.innerHTML='<div style="text-align:center;background:linear-gradient(135deg,#C41E3A,#8B0000);border-radius:10px;padding:12px;margin-bottom:14px"><div style="font-size:17px;font-weight:bold;color:#fff">温度仪表需求汇总</div><div style="font-size:11px;color:rgba(255,255,255,.8);margin-top:3px">'+ts()+'</div></div>'
+
++'<div style="margin-bottom:10px"><div style="font-size:13px;color:#C41E3A;font-weight:600;margin-bottom:6px;border-left:3px solid #C41E3A;padding-left:8px">基本信息</div>'
++rv('公司名称',co||'未填写')+rv('姓名',nm||'未填写')+rv('联系方式',ct||'未填写')+rv('项目描述',pj||'未填写')+'</div>'
+
++'<div style="margin-bottom:10px"><div style="font-size:13px;color:#C41E3A;font-weight:600;margin-bottom:6px;border-left:3px solid #C41E3A;padding-left:8px">测温对象与场景</div>'
++rv('被测介质',md||'未填写')+rv('介质状态',ms||'未选择')+rv('测量湿度',hm||'未选择')+rv('测温方式',tm||'未选择')
++(tm==='非接触式'?(rv('被测物运动中',mv||'未选择')+rv('被测物带电/危险',dg||'未选择')+rv('红外距离',ird?ird+'米':'未填写')):'')
++rv('测量目的',mp||'未选择')+'</div>'
+
++'<div style="margin-bottom:10px"><div style="font-size:13px;color:#C41E3A;font-weight:600;margin-bottom:6px;border-left:3px solid #C41E3A;padding-left:8px">温度范围与精度</div>'
++rv('正常温度',tmp_norm||'未填写')+rv('极端温度',tmp_ext||'未填写')+rv('精度要求',ac||'未选择')+rv('响应速度',rp||'未选择')+'</div>'
+
++'<div style="margin-bottom:10px"><div style="font-size:13px;color:#C41E3A;font-weight:600;margin-bottom:6px;border-left:3px solid #C41E3A;padding-left:8px">安装条件</div>'
++'<div style="display:flex;padding:3px 0;font-size:11px;border-bottom:1px dashed #f0f0f0"><span style="color:#999;width:72px;flex-shrink:0">安装方式</span><span style="color:#333;font-weight:500">'+tags(inst_details,'#fde8ec;color:#C41E3A')+'</span></div>'
++rv('插入深度',dp?dp+'mm':'未填写')+rv('管径尺寸',ps?ps+'mm':'未填写')+rv('室内/室外',loc||'未选择')+rv('振动/冲击',vb||'未选择')+'</div>'
+
++'<div style="margin-bottom:10px"><div style="font-size:13px;color:#C41E3A;font-weight:600;margin-bottom:6px;border-left:3px solid #C41E3A;padding-left:8px">信号输出与供电</div>'
++'<div style="display:flex;padding:3px 0;font-size:11px;border-bottom:1px dashed #f0f0f0"><span style="color:#999;width:72px;flex-shrink:0">信号输出</span><span style="color:#333;font-weight:500">'+tags(out_arr,'#fde8ec;color:#C41E3A')+'</span></div>'
++rv('供电条件',pw||'未选择')+rv('现场显示',disp||'未选择')+'</div>'
+
++'<div style="margin-bottom:10px"><div style="font-size:13px;color:#C41E3A;font-weight:600;margin-bottom:6px;border-left:3px solid #C41E3A;padding-left:8px">防爆与认证</div>'
++rv('防爆要求',exr||'未选择')+(exr==='是'?rv('防爆等级',exl_show):'')
++rv('特殊认证',scd_show||'未选择')+'</div>'
+
++'<div style="margin-bottom:10px"><div style="font-size:13px;color:#C41E3A;font-weight:600;margin-bottom:6px;border-left:3px solid #C41E3A;padding-left:8px">其他要求</div>'
++rv('无线传输',wl_show)+rv('变送模块',tr||'未选择')
++'<div style="display:flex;padding:3px 0;font-size:11px;border-bottom:1px dashed #f0f0f0"><span style="color:#999;width:72px;flex-shrink:0">材质偏好</span><span style="color:#333;font-weight:500">'+tags(mat,'#fff3e0;color:#e65100')+'</span></div>'
++rv('线缆长度',cl?cl+'米':'未填写')+rv('特殊要求',ot||'无')+'</div>'
+
++'<div style="text-align:center;margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-size:11px;color:#bbb">美仪 · Supmea 温度仪表需求收集表</div>';
+document.body.appendChild(c);
+await new Promise(function(r){setTimeout(r,100)});
+try{var cv=await html2canvas(c,{scale:2,backgroundColor:'#fff',useCORS:true});var pu=cv.toDataURL('image/png');document.getElementById('simg').src=pu;document.getElementById('dl').href=pu;document.getElementById('fa').classList.add('hd');document.getElementById('ra').classList.remove('hd');window.scrollTo(0,0)}catch(err){alert('图片生成失败，请手动截图保存')}finally{document.body.removeChild(c)}
+});
+</script>
+
+
+</body></html>
