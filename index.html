@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0037)https://litter.catbox.moe/koybzb.html -->
+<!-- saved from url=(0244)https://static.coze.site/7631021360634069286-data_volume/files/%E6%89%80%E6%9C%89%E5%AF%B9%E8%AF%9D/%E4%B8%BB%E5%AF%B9%E8%AF%9D/forms/temperature.html?sign=1785217791-0029d42321-0-3d9c8c59a625bc958f06d67f1d316a87b83a0ca5ae277966a35ef7b8e7df528e -->
 <html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -50,7 +50,7 @@ textarea.fi{min-height:60px;resize:none;line-height:1.5}
 .dbtn{display:block;width:100%;padding:13px;background:linear-gradient(135deg,#52c41a,#389e0d);color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;letter-spacing:1px}
 .smsg{text-align:center;padding:20px;font-size:15px;color:#52c41a;font-weight:600}
 </style>
-</head>
+<script src="./温度仪表需求收集表_files/html2canvas.min.js.下载" async=""></script></head>
 <body>
 <div id="fa">
 <div class="header"><h1>温度仪表需求收集表</h1><p>请逐项填写，提交后自动生成汇总图片</p></div>
@@ -140,7 +140,7 @@ textarea.fi{min-height:60px;resize:none;line-height:1.5}
 <label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="壁挂/吸顶安装" hidden=""><span class="d"></span>壁挂/吸顶安装（测环境空气温度）</label>
 <label class="ci" onclick="tc(this)"><input type="checkbox" name="inst" value="水管套管安装" hidden=""><span class="d"></span>水管套管安装（暖通/楼宇自控）</label>
 </div></div>
-<div class="fr"><div class="fl">插入深度（接触式传感器，约mm）</div><input class="fi" name="depth" placeholder="约____mm，如不确定可填待定"="" autocomplete="off"></div>
+<div class="fr"><div class="fl">插入深度（接触式传感器，约mm）</div><input class="fi" name="depth" placeholder="约____mm，如不确定可填" 待定""="" autocomplete="off"></div>
 <div class="fr"><div class="fl">管径/容器尺寸（如适用，约mm）</div><input class="fi" name="pipe_size" placeholder="约____mm" autocomplete="off"></div>
 <div class="fr"><div class="fl">室内/室外</div><div class="rg">
 <label class="ri" onclick="cr(this)"><input type="radio" name="location" value="室内" hidden=""><span class="d"></span>室内</label>
@@ -237,7 +237,27 @@ textarea.fi{min-height:60px;resize:none;line-height:1.5}
 <button class="sbtn" style="background:#888;margin-top:8px" onclick="rf()">🔄 继续填写新单</button>
 </div>
 
-<script src="./temparature_files/html2canvas.min.js.下载"></script>
+<script>
+(function(){
+var urls=[
+'https://cdn.bootcdn.net/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js',
+'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+];
+var i=0;
+function tryLoad(){
+if(i>=urls.length){console.error('html2canvas load failed');return}
+var s=document.createElement('script');
+s.src=urls[i];
+s.async=true;
+s.onload=function(){console.log('html2canvas loaded from '+urls[i])};
+s.onerror=function(){i++;tryLoad()};
+document.head.appendChild(s);
+}
+tryLoad();
+})();
+</script>
 <script>
 function tc(e){var i=e.querySelector('input');i.checked=!i.checked;e.classList.toggle('ck',i.checked)}
 function cr(e){e.parentElement.querySelectorAll('.ri').forEach(function(i){i.classList.remove('ck')});e.classList.add('ck');e.querySelector('input').checked=true}
@@ -319,6 +339,7 @@ c.innerHTML='<div style="text-align:center;background:linear-gradient(135deg,#C4
 +'<div style="text-align:center;margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-size:11px;color:#bbb">美仪 · Supmea 温度仪表需求收集表</div>';
 document.body.appendChild(c);
 await new Promise(function(r){setTimeout(r,100)});
+if(typeof html2canvas==='undefined'){var wc=0;while(typeof html2canvas==='undefined'&&wc<40){await new Promise(function(r){setTimeout(r,500)});wc++}if(typeof html2canvas==='undefined'){alert('图片组件加载失败，请检查网络后刷新页面重试');document.body.removeChild(c);return}}
 try{var cv=await html2canvas(c,{scale:2,backgroundColor:'#fff',useCORS:true});var pu=cv.toDataURL('image/png');document.getElementById('simg').src=pu;document.getElementById('dl').href=pu;document.getElementById('fa').classList.add('hd');document.getElementById('ra').classList.remove('hd');window.scrollTo(0,0)}catch(err){alert('图片生成失败，请手动截图保存')}finally{document.body.removeChild(c)}
 });
 </script>
